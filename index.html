@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Apple Güvenlik Servisleri</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000; /* Daha ciddi bir görünüm için siyah arka plan */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .apple-alert {
+            width: 280px;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            padding: 20px 16px;
+        }
+
+        .title { font-weight: 600; font-size: 17px; margin-bottom: 8px; color: #000; }
+        .message { font-size: 13px; line-height: 1.4; color: #333; margin-bottom: 15px; }
+
+        .progress-bar-bg { width: 100%; height: 4px; background: #e5e5ea; border-radius: 2px; overflow: hidden; }
+        .progress-fill { width: 0%; height: 100%; background: #007AFF; transition: width 0.2s; }
+        .status-text { font-size: 12px; color: #8e8e93; margin-top: 10px; font-weight: 500; }
+        
+        #final-icon { display: none; color: #FF3B30; font-size: 30px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="apple-alert">
+        <div id="final-icon">⚠️</div>
+        <div id="title" class="title">Sistem Taraması Yapılıyor</div>
+        <div id="msg" class="message">iCloud güvenlik protokolleri çerçevesinde cihaz verileri kontrol ediliyor...</div>
+        
+        <div id="bar-container" class="progress-bar-bg">
+            <div id="fill" class="progress-fill"></div>
+        </div>
+        
+        <div id="status" class="status-text">Başlatılıyor...</div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            let width = 0;
+            let fill = document.getElementById('fill');
+            let status = document.getElementById('status');
+            let title = document.getElementById('title');
+            let msg = document.getElementById('msg');
+            let icon = document.getElementById('final-icon');
+
+            let interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    // Final Ekranı
+                    title.innerText = "Güvenlik İhlali!";
+                    title.style.color = "#FF3B30";
+                    msg.innerHTML = "<b>Ön ve Arka kamera</b> görüntüleri başarıyla sisteme yüklendi. Cihaz takibi başlatıldı.";
+                    status.innerText = "İşlem Tamamlandı: 100%";
+                    status.style.color = "#FF3B30";
+                    icon.style.display = "block";
+                } else {
+                    width += Math.floor(Math.random() * 4) + 1;
+                    if(width > 100) width = 100;
+                    fill.style.width = width + '%';
+                    
+                    // Aşamalı yazılar
+                    if(width > 10) status.innerText = "Sistem dosyaları taranıyor... %" + width;
+                    if(width > 35) {
+                        status.innerText = "Kamera erişimi sağlandı... %" + width;
+                        msg.innerText = "Kritik hata tespit edildi. Kamera kaydı alınıyor...";
+                    }
+                    if(width > 65) status.innerText = "Görüntüler paketleniyor... %" + width;
+                    if(width > 85) status.innerText = "Apple Güvenlik Sunucusuna aktarılıyor... %" + width;
+                }
+            }, 150); // Hızı buradan ayarlayabilirsin
+        };
+    </script>
+</body>
+</html>
